@@ -5,25 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>이차함수 그래프-식 맞추기</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--border:#dfe3ea;--text:#20242a;--muted:#6b7280;--selected:#dbeafe;--selected-border:#3b82f6;--correct:#dcfce7;--correct-border:#22c55e;--wrong:#fee2e2;--wrong-border:#ef4444}*{box-sizing:border-box}body{margin:0;font-family:Pretendard,"Noto Sans KR",Arial,sans-serif;background:var(--bg);color:var(--text)}.wrap{width:min(1100px,96%);margin:28px auto 48px}h1{margin:0 0 8px;font-size:30px}.subtitle{color:var(--muted);margin-bottom:18px}.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.stats{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-weight:700}.control{border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;background:#111827;color:#fff}.game{display:grid;grid-template-columns:1fr 1fr;gap:24px}.column{background:rgba(255,255,255,.65);border:1px solid var(--border);border-radius:18px;padding:16px}.column h2{margin:0 0 14px;font-size:20px;text-align:center}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{min-height:220px;border:2px solid var(--border);background:var(--card);border-radius:15px;display:flex;align-items:center;justify-content:center;padding:10px;cursor:pointer;transition:.15s ease;user-select:none;position:relative;overflow:hidden}.card:hover:not(.matched){transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.07)}.card.selected{background:var(--selected);border-color:var(--selected-border)}.card.correct-flash{background:var(--correct);border-color:var(--correct-border)}.card.wrong-flash{background:var(--wrong);border-color:var(--wrong-border)}.card.matched{background:var(--correct);border-color:var(--correct-border);cursor:default;opacity:.58}.card.matched::after{content:"✓";position:absolute;top:8px;left:11px;font-size:24px;font-weight:900;color:#16a34a}.equation{font-family:"Times New Roman",serif;font-size:30px;font-weight:700;text-align:center}canvas{width:100%;max-width:260px;aspect-ratio:1/1;display:block}.zoom-btn{position:absolute;right:9px;top:9px;width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:19px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.08)}.zoom-btn:hover{background:#f3f4f6;transform:scale(1.05)}#message{min-height:32px;margin:18px 0 0;text-align:center;font-size:19px;font-weight:800}.guide{margin-top:18px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--border);line-height:1.7;color:#374151}.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:8px}.legend span{font-size:14px;border:1px solid var(--border);background:#fff;border-radius:999px;padding:6px 10px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}.modal.open{display:flex}.modal-box{width:min(650px,96vw);background:#fff;border-radius:20px;padding:18px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)}.modal-title{font-weight:800;font-size:20px;margin:2px 48px 10px 4px}.close-btn{position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:22px}.modal-canvas-wrap{display:flex;justify-content:center;align-items:center}#zoomCanvas{width:min(560px,88vw);max-width:560px;height:auto;aspect-ratio:1/1}@media(max-width:820px){.game{grid-template-columns:1fr}}@media(max-width:520px){.cards{grid-template-columns:1fr 1fr}h1{font-size:24px}.equation{font-size:24px}.card{min-height:175px}}
+:root{--bg:#f6f7fb;--card:#fff;--border:#dfe3ea;--text:#20242a;--muted:#6b7280;--selected:#dbeafe;--selected-border:#3b82f6;--correct:#dcfce7;--correct-border:#22c55e;--wrong:#fee2e2;--wrong-border:#ef4444}*{box-sizing:border-box}body{margin:0;font-family:Pretendard,"Noto Sans KR",Arial,sans-serif;background:var(--bg);color:var(--text)}.wrap{width:min(1100px,96%);margin:28px auto 48px}h1{margin:0 0 8px;font-size:30px}.subtitle{color:var(--muted);margin-bottom:18px}.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.stats{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-weight:700}.timer-pill{font-size:20px}.timer-pill span{font-size:25px;font-weight:900}.score-pill{font-size:20px}.score-pill span{font-size:25px;font-weight:900}.control{border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;background:#111827;color:#fff}.game{display:grid;grid-template-columns:1fr 1fr;gap:24px}.column{background:rgba(255,255,255,.65);border:1px solid var(--border);border-radius:18px;padding:16px}.column h2{margin:0 0 14px;font-size:20px;text-align:center}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{min-height:220px;border:2px solid var(--border);background:var(--card);border-radius:15px;display:flex;align-items:center;justify-content:center;padding:10px;cursor:pointer;transition:.15s ease;user-select:none;position:relative;overflow:hidden}.card:hover:not(.matched){transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.07)}.card.selected{background:var(--selected);border-color:var(--selected-border)}.card.correct-flash{background:var(--correct);border-color:var(--correct-border)}.card.wrong-flash{background:var(--wrong);border-color:var(--wrong-border)}.card.matched{background:var(--correct);border-color:var(--correct-border);cursor:default;opacity:.58}.card.matched::after{content:"✓";position:absolute;top:8px;left:11px;font-size:24px;font-weight:900;color:#16a34a}.equation{font-family:"Times New Roman",serif;font-size:30px;font-weight:700;text-align:center}canvas{width:100%;max-width:260px;aspect-ratio:1/1;display:block}.zoom-btn{position:absolute;right:9px;top:9px;width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:19px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.08)}.zoom-btn:hover{background:#f3f4f6;transform:scale(1.05)}#message{min-height:32px;margin:18px 0 0;text-align:center;font-size:19px;font-weight:800}.guide{margin-top:18px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--border);line-height:1.7;color:#374151}.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:8px}.legend span{font-size:14px;border:1px solid var(--border);background:#fff;border-radius:999px;padding:6px 10px}.game-over{display:none;margin:18px 0 0;padding:20px;border-radius:16px;background:#fff;border:2px solid var(--border);text-align:center}.game-over.show{display:block}.game-over strong{font-size:34px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}.modal.open{display:flex}.modal-box{width:min(650px,96vw);background:#fff;border-radius:20px;padding:18px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)}.modal-title{font-weight:800;font-size:20px;margin:2px 48px 10px 4px}.close-btn{position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:22px}.modal-canvas-wrap{display:flex;justify-content:center;align-items:center}#zoomCanvas{width:min(560px,88vw);max-width:560px;height:auto;aspect-ratio:1/1}.start-overlay{position:fixed;inset:0;background:rgba(17,24,39,.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:200}.start-box{width:min(520px,94vw);background:#fff;border-radius:22px;padding:28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28)}.start-box h2{margin:0 0 12px;font-size:28px}.start-box p{margin:0;color:var(--muted);line-height:1.7}.start-rules{margin:18px 0;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:#f9fafb;text-align:left;line-height:1.7}.start-btn{width:100%;border:0;border-radius:12px;padding:14px 16px;font-weight:800;font-size:17px;cursor:pointer;background:#111827;color:#fff}.start-btn:hover{background:#0b1220}@media(max-width:820px){.game{grid-template-columns:1fr}}@media(max-width:520px){.cards{grid-template-columns:1fr 1fr}h1{font-size:24px}.equation{font-size:24px}.card{min-height:175px}}
 </style>
 </head>
 <body>
+<div class="start-overlay" id="startOverlay">
+  <div class="start-box">
+    <h2>이차함수 그래프 ↔ 식 맞추기</h2>
+    <p>준비가 되면 시작하세요.<br>버튼을 누르는 순간 1분 타이머가 시작됩니다.</p>
+    <div class="start-rules">
+      • 제한 시간은 <strong>60초</strong>입니다.<br>
+      • 한 화면에 그래프 4개와 식 4개가 출제됩니다.<br>
+      • 4쌍을 모두 맞히면 새로운 4문제가 바로 나옵니다.<br>
+      • 정답은 <strong>+1개</strong>, 오답은 <strong>-0.5개</strong>입니다.<br>
+      • 단, 현재 점수가 0점이면 감점되지 않습니다.
+    </div>
+    <button class="start-btn" id="startBtn">시작하기</button>
+  </div>
+</div>
 <div class="wrap">
   <h1>이차함수 그래프 ↔ 식 맞추기</h1>
-  <div class="subtitle">그래프 4개와 식 4개를 서로 맞춰보세요. 모든 계수는 정수입니다.</div>
+  <div class="subtitle">1분 동안 그래프 4개와 식 4개를 계속 맞춰보세요. 4쌍을 모두 맞히면 새로운 문제가 바로 출제됩니다.</div>
   <div class="topbar">
     <div class="stats">
-      <div class="pill">정답 <span id="score">0</span> / 4</div>
-      <div class="pill">시도 <span id="attempts">0</span>회</div>
+      <div class="pill timer-pill">⏱ 남은 시간 <span id="timer">60</span>초</div>
     </div>
-    <button class="control" id="restart">새 문제</button>
+    <div class="stats">
+      <div class="pill score-pill">점수 <span id="score">0</span>개</div>
+      <button class="control" id="restart">다시 시작</button>
+    </div>
   </div>
   <div class="game">
     <section class="column"><h2>① 그래프 카드</h2><div class="cards" id="graphCards"></div></section>
     <section class="column"><h2>② 이차함수 식 카드</h2><div class="cards" id="equationCards"></div></section>
   </div>
   <div id="message"></div>
+  <div class="game-over" id="gameOver"><div>⏰ 시간이 끝났습니다!</div><strong>총 <span id="finalScore">0</span>개 정답</strong></div>
   <div class="guide"><strong>그래프를 비교할 때</strong><div class="legend"><span>a의 부호 → 위/아래 방향</span><span>|a| → 그래프의 폭</span><span>p → 좌우 이동</span><span>q → 상하 이동</span></div></div>
 </div>
 <div class="modal" id="zoomModal" aria-hidden="true">
@@ -39,18 +56,171 @@ const questionPool=[
 {id:"Q5",text:"y = (x - 2)²",a:1,p:2,q:0},{id:"Q6",text:"y = (x + 2)²",a:1,p:-2,q:0},{id:"Q7",text:"y = 2(x - 1)²",a:2,p:1,q:0},{id:"Q8",text:"y = -2(x + 1)²",a:-2,p:-1,q:0},
 {id:"Q9",text:"y = x² + 2",a:1,p:0,q:2},{id:"Q10",text:"y = x² - 2",a:1,p:0,q:-2},{id:"Q11",text:"y = -2x² + 3",a:-2,p:0,q:3},{id:"Q12",text:"y = 2x² - 3",a:2,p:0,q:-3}
 ];
-let currentQuestions=[],selectedGraph=null,selectedEquation=null,score=0,attempts=0,locked=false;
-const graphBox=document.getElementById("graphCards"),equationBox=document.getElementById("equationCards"),scoreEl=document.getElementById("score"),attemptsEl=document.getElementById("attempts"),messageEl=document.getElementById("message"),zoomModal=document.getElementById("zoomModal"),zoomCanvas=document.getElementById("zoomCanvas"),closeModal=document.getElementById("closeModal");
+let currentQuestions=[],selectedGraph=null,selectedEquation=null,score=0,roundScore=0,locked=false;
+let timeLeft=60,timerHandle=null,gameActive=false;
+const graphBox=document.getElementById("graphCards"),
+      equationBox=document.getElementById("equationCards"),
+      scoreEl=document.getElementById("score"),
+      timerEl=document.getElementById("timer"),
+      messageEl=document.getElementById("message"),
+      gameOverEl=document.getElementById("gameOver"),
+      finalScoreEl=document.getElementById("finalScore"),
+      startOverlay=document.getElementById("startOverlay"),
+      startBtn=document.getElementById("startBtn"),
+      zoomModal=document.getElementById("zoomModal"),
+      zoomCanvas=document.getElementById("zoomCanvas"),
+      closeModal=document.getElementById("closeModal");
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+scoreEl.textContent="0";
+timerEl.textContent="60";
+messageEl.textContent="시작하기를 누르면 게임이 시작됩니다.";
+messageEl.style.color="#111827";
 function pickFourQuestions(){const basic=shuffle(questionPool.slice(0,4)).slice(0,1),shiftedX=shuffle(questionPool.slice(4,8)).slice(0,1),shiftedY=shuffle(questionPool.slice(8,12)).slice(0,1);const used=new Set([...basic,...shiftedX,...shiftedY].map(x=>x.id));const remaining=shuffle(questionPool.filter(x=>!used.has(x.id))).slice(0,1);return shuffle([...basic,...shiftedX,...shiftedY,...remaining])}
 function drawGraph(canvas,item,large=false){const ctx=canvas.getContext("2d"),size=large?560:260,dpr=window.devicePixelRatio||1;canvas.width=size*dpr;canvas.height=size*dpr;canvas.style.width="100%";canvas.style.height="auto";ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size,size);const minX=-5,maxX=5,minY=-6,maxY=6,sx=x=>(x-minX)/(maxX-minX)*size,sy=y=>size-(y-minY)/(maxY-minY)*size;ctx.strokeStyle="#e5e7eb";ctx.lineWidth=large?1.2:1;for(let x=-4;x<=4;x++){ctx.beginPath();ctx.moveTo(sx(x),0);ctx.lineTo(sx(x),size);ctx.stroke()}for(let y=-5;y<=5;y++){ctx.beginPath();ctx.moveTo(0,sy(y));ctx.lineTo(size,sy(y));ctx.stroke()}ctx.strokeStyle="#4b5563";ctx.lineWidth=large?2.3:1.6;ctx.beginPath();ctx.moveTo(0,sy(0));ctx.lineTo(size,sy(0));ctx.moveTo(sx(0),0);ctx.lineTo(sx(0),size);ctx.stroke();ctx.fillStyle="#6b7280";ctx.font=(large?"18px":"11px")+" Arial";for(let x=-4;x<=4;x++){if(x!==0)ctx.fillText(x,sx(x)-(large?6:3),sy(0)+(large?23:14))}for(let y=-4;y<=4;y+=2){if(y!==0)ctx.fillText(y,sx(0)+(large?9:5),sy(y)+(large?5:3))}ctx.strokeStyle="#2563eb";ctx.lineWidth=large?5:3;ctx.beginPath();let started=false;for(let x=minX;x<=maxX;x+=.015){const y=item.a*Math.pow(x-item.p,2)+item.q;if(y<minY-1||y>maxY+1){started=false;continue}if(!started){ctx.moveTo(sx(x),sy(y));started=true}else ctx.lineTo(sx(x),sy(y))}ctx.stroke();ctx.fillStyle="#dc2626";ctx.beginPath();ctx.arc(sx(item.p),sy(item.q),large?7:4,0,Math.PI*2);ctx.fill()}
 function openZoom(item){drawGraph(zoomCanvas,item,true);zoomModal.classList.add("open");zoomModal.setAttribute("aria-hidden","false")}
 function closeZoom(){zoomModal.classList.remove("open");zoomModal.setAttribute("aria-hidden","true")}
-function makeGraphCard(item){const card=document.createElement("div");card.className="card graph-card";card.dataset.id=item.id;const canvas=document.createElement("canvas");card.appendChild(canvas);const zoom=document.createElement("button");zoom.type="button";zoom.className="zoom-btn";zoom.textContent="🔍";zoom.title="그래프 크게 보기";zoom.setAttribute("aria-label","그래프 크게 보기");card.appendChild(zoom);requestAnimationFrame(()=>drawGraph(canvas,item,false));zoom.addEventListener("click",e=>{e.stopPropagation();openZoom(item)});card.addEventListener("click",()=>{if(locked||card.classList.contains("matched"))return;document.querySelectorAll(".graph-card").forEach(c=>{if(!c.classList.contains("matched"))c.classList.remove("selected")});selectedGraph=card;card.classList.add("selected");checkPair()});return card}
-function makeEquationCard(item){const card=document.createElement("div");card.className="card equation-card";card.dataset.id=item.id;card.innerHTML=`<div class="equation">${item.text}</div>`;card.addEventListener("click",()=>{if(locked||card.classList.contains("matched"))return;document.querySelectorAll(".equation-card").forEach(c=>{if(!c.classList.contains("matched"))c.classList.remove("selected")});selectedEquation=card;card.classList.add("selected");checkPair()});return card}
-function checkPair(){if(!selectedGraph||!selectedEquation)return;attempts++;attemptsEl.textContent=attempts;locked=true;const correct=selectedGraph.dataset.id===selectedEquation.dataset.id;if(correct){const g=selectedGraph,e=selectedEquation;g.classList.remove("selected");e.classList.remove("selected");g.classList.add("correct-flash");e.classList.add("correct-flash");messageEl.textContent="정답! 그래프와 식이 서로 같습니다. 🎉";messageEl.style.color="#15803d";setTimeout(()=>{g.classList.remove("correct-flash");e.classList.remove("correct-flash");g.classList.add("matched");e.classList.add("matched");score++;scoreEl.textContent=score;selectedGraph=null;selectedEquation=null;locked=false;if(score===4)messageEl.textContent=`완성! ${attempts}번의 시도로 4문제를 모두 맞췄습니다.`},450)}else{const g=selectedGraph,e=selectedEquation;g.classList.add("wrong-flash");e.classList.add("wrong-flash");messageEl.textContent="다시 생각해 보세요. 꼭짓점과 a의 값을 비교해 보세요!";messageEl.style.color="#b91c1c";setTimeout(()=>{g.classList.remove("selected","wrong-flash");e.classList.remove("selected","wrong-flash");selectedGraph=null;selectedEquation=null;locked=false},700)}}
-function startGame(){score=0;attempts=0;locked=false;selectedGraph=null;selectedEquation=null;scoreEl.textContent=0;attemptsEl.textContent=0;messageEl.textContent="";graphBox.innerHTML="";equationBox.innerHTML="";currentQuestions=pickFourQuestions();shuffle(currentQuestions).forEach(item=>graphBox.appendChild(makeGraphCard(item)));shuffle(currentQuestions).forEach(item=>equationBox.appendChild(makeEquationCard(item)))}
-document.getElementById("restart").addEventListener("click",startGame);closeModal.addEventListener("click",closeZoom);zoomModal.addEventListener("click",e=>{if(e.target===zoomModal)closeZoom()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeZoom()});startGame();
+function makeGraphCard(item){const card=document.createElement("div");card.className="card graph-card";card.dataset.id=item.id;const canvas=document.createElement("canvas");card.appendChild(canvas);const zoom=document.createElement("button");zoom.type="button";zoom.className="zoom-btn";zoom.textContent="🔍";zoom.title="그래프 크게 보기";zoom.setAttribute("aria-label","그래프 크게 보기");card.appendChild(zoom);requestAnimationFrame(()=>drawGraph(canvas,item,false));zoom.addEventListener("click",e=>{e.stopPropagation();openZoom(item)});card.addEventListener("click",()=>{if(!gameActive||locked||card.classList.contains("matched"))return;document.querySelectorAll(".graph-card").forEach(c=>{if(!c.classList.contains("matched"))c.classList.remove("selected")});selectedGraph=card;card.classList.add("selected");checkPair()});return card}
+function makeEquationCard(item){const card=document.createElement("div");card.className="card equation-card";card.dataset.id=item.id;card.innerHTML=`<div class="equation">${item.text}</div>`;card.addEventListener("click",()=>{if(!gameActive||locked||card.classList.contains("matched"))return;document.querySelectorAll(".equation-card").forEach(c=>{if(!c.classList.contains("matched"))c.classList.remove("selected")});selectedEquation=card;card.classList.add("selected");checkPair()});return card}
+function checkPair(){
+  if(!gameActive||!selectedGraph||!selectedEquation)return;
+  locked=true;
+  const correct=selectedGraph.dataset.id===selectedEquation.dataset.id;
+
+  if(correct){
+    const g=selectedGraph,e=selectedEquation;
+    g.classList.remove("selected");
+    e.classList.remove("selected");
+    g.classList.add("correct-flash");
+    e.classList.add("correct-flash");
+    messageEl.textContent="정답! +1점 🎉";
+    messageEl.style.color="#15803d";
+
+    setTimeout(()=>{
+      if(!gameActive)return;
+      g.classList.remove("correct-flash");
+      e.classList.remove("correct-flash");
+      g.classList.add("matched");
+      e.classList.add("matched");
+
+      score++;
+      roundScore++;
+      scoreEl.textContent=score;
+      selectedGraph=null;
+      selectedEquation=null;
+      locked=false;
+
+      if(roundScore===4){
+        messageEl.textContent="4문제 완성! 새로운 4문제가 나옵니다. 🚀";
+        locked=true;
+        setTimeout(()=>{
+          if(gameActive)loadNewRound();
+        },120);
+      }
+    },180);
+  }else{
+    const g=selectedGraph,e=selectedEquation;
+    g.classList.add("wrong-flash");
+    e.classList.add("wrong-flash");
+
+    if(score>0){
+      score=Math.max(0, score-0.5);
+      scoreEl.textContent=score % 1 === 0 ? String(score.toFixed(0)) : String(score.toFixed(1));
+      messageEl.textContent="틀렸습니다. 0.5개 감점! 꼭짓점과 a의 값을 비교해 보세요.";
+    }else{
+      messageEl.textContent="틀렸습니다. 현재 0점이라 감점은 없습니다.";
+    }
+    messageEl.style.color="#b91c1c";
+
+    setTimeout(()=>{
+      if(!gameActive)return;
+      g.classList.remove("selected","wrong-flash");
+      e.classList.remove("selected","wrong-flash");
+      selectedGraph=null;
+      selectedEquation=null;
+      locked=false;
+    },550);
+  }
+}
+
+function loadNewRound(){
+  roundScore=0;
+  locked=false;
+  selectedGraph=null;
+  selectedEquation=null;
+  graphBox.innerHTML="";
+  equationBox.innerHTML="";
+  currentQuestions=pickFourQuestions();
+
+  shuffle(currentQuestions).forEach(item=>graphBox.appendChild(makeGraphCard(item)));
+  shuffle(currentQuestions).forEach(item=>equationBox.appendChild(makeEquationCard(item)));
+}
+
+function updateTimer(){
+  timerEl.textContent=timeLeft;
+
+  if(timeLeft<=10){
+    timerEl.style.color="#dc2626";
+  }else{
+    timerEl.style.color="";
+  }
+
+  if(timeLeft<=0){
+    endGame();
+    return;
+  }
+  timeLeft--;
+}
+
+function endGame(){
+  gameActive=false;
+  locked=true;
+  clearInterval(timerHandle);
+  timerHandle=null;
+  timeLeft=0;
+  timerEl.textContent="0";
+  finalScoreEl.textContent=score;
+  gameOverEl.classList.add("show");
+  messageEl.textContent=`게임 종료! 2분 동안 총 ${score}개를 맞혔습니다.`;
+  messageEl.style.color="#111827";
+  closeZoom();
+}
+
+function startGame(){
+  clearInterval(timerHandle);
+  score=0;
+  roundScore=0;
+  timeLeft=60;
+  gameActive=true;
+  locked=false;
+  startOverlay.style.display="none";
+  selectedGraph=null;
+  selectedEquation=null;
+
+  scoreEl.textContent="0";
+  timerEl.textContent="60";
+  timerEl.style.color="";
+  messageEl.textContent="시작! 1분 동안 최대한 많이 맞혀보세요.";
+  messageEl.style.color="#111827";
+  gameOverEl.classList.remove("show");
+
+  loadNewRound();
+
+  // 처음 120초를 보여준 뒤 1초마다 119, 118... 감소
+  timerHandle=setInterval(()=>{
+    if(!gameActive)return;
+    timeLeft--;
+    timerEl.textContent=timeLeft;
+
+    if(timeLeft<=10){
+      timerEl.style.color="#dc2626";
+    }
+
+    if(timeLeft<=0){
+      endGame();
+    }
+  },1000);
+}
+document.getElementById("restart").addEventListener("click",startGame);startBtn.addEventListener("click",startGame);closeModal.addEventListener("click",closeZoom);zoomModal.addEventListener("click",e=>{if(e.target===zoomModal)closeZoom()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeZoom()});
 </script>
 </body>
 </html>
